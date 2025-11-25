@@ -1,0 +1,173 @@
+.gallery-page {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  color: var(--text-color);
+  text-align: center;
+}
+
+.gallery-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  color: var(--primary-pink);
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 3px var(--shadow-color);
+}
+
+.placeholder-text {
+  background-color: var(--cream);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+  color: #8a6a57; /* A warm brown for emphasis */
+  box-shadow: 0 5px 15px var(--shadow-color);
+  border: 2px dashed var(--accent-lavender);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.polaroid-frame {
+  background-color: var(--white);
+  padding: 15px 15px 40px 15px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px var(--shadow-color);
+  transform: rotate(var(--rotation));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  z-index: 1;
+  width: 200px;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(var(--rotation)) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.polaroid-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  filter: grayscale(10%) contrast(105%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+  .polaroid-frame {
+    width: 80%;
+    margin: 0 auto;
+  }
+  .gallery-title {
+    font-size: 2.5rem;
+  }
+  .placeholder-text {
+    font-size: 1rem;
+  }
+}
+
+.polaroid-caption {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-color);
+  text-align: center;
+  padding: 0 5px;
+  line-height: 1.4;
+}
+
+/* Sticker/Doodle positioning for polaroids */
+.polaroid-sticker {
+  position: absolute;
+  top: var(--sticker-top, -15px);
+  left: var(--sticker-left, auto);
+  right: var(--sticker-right, -15px);
+  color: var(--accent-lavender);
+  font-size: 2.5rem;
+  z-index: 3; /* Always on top */
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+}
+
+.polaroid-frame:hover .sparkle-effect {
+  animation: sparkle 0.5s forwards;
+}
+
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* Sticky Note Style */
+.sticky-note {
+  position: absolute;
+  background-color: #ffeb99; /* Light yellow sticky note */
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: #333;
+  width: 100px;
+  text-align: left;
+  transform: rotate(var(--note-rotation));
+  z-index: 3;
+  top: var(--note-top, -30px);
+  left: var(--note-left, -20px);
+}
+
+/* Back button */
+.back-button {
+  background-color: var(--accent-lavender);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 10px var(--shadow-color);
+  transition: all 0.3s ease;
+  margin-bottom: 40px;
+  margin-top: 20px;
+}
+
+.back-button:hover {
+  background-color: #bfa1ce;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: 1fr; /* Single column on small screens */
+  }
+  .polaroid-frame {
+    width: 80%; /* Make polaroids slightly smaller */
+    margin: 0 auto;
+  }
+  .gallery-title {
+    font-size: 2.5rem;
+  }
+  .placeholder-text {
+    font-size: 1rem;
+  }
+}

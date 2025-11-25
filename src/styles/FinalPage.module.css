@@ -1,0 +1,145 @@
+.final-page-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: var(--font-body);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+.final-page-content {
+  background-color: var(--cream);
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 50px;
+  max-width: 900px;
+  width: 100%;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.love-letter-title {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  color: var(--primary-pink);
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 4px var(--shadow-color);
+}
+
+.love-letter-text {
+  font-family: var(--font-title); /* Use handwritten style for the letter */
+  font-size: 1.6rem;
+  line-height: 2.2;
+  color: var(--text-color);
+  white-space: pre-wrap; /* Preserves whitespace and line breaks */
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.letter-placeholder {
+  background-color: var(--white);
+  border: 2px dashed var(--accent-lavender);
+  padding: 30px;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: #8a6a57;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.initials-heart-container {
+  margin-top: 40px;
+  position: relative;
+  display: inline-block; /* To center the heart */
+  color: var(--primary-pink);
+  font-size: 8rem; /* Large heart */
+  filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1));
+}
+
+.initials {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  color: var(--white); /* White initials on pink heart */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+.sticker-collage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0; /* Behind the main content */
+  overflow: hidden;
+}
+
+.sticker-collage .sticker {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.7;
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+}
+
+.sticker-collage .sticker:nth-child(even) {
+  color: var(--secondary-blue);
+}
+.sticker-collage .sticker:nth-child(odd) {
+  color: var(--accent-lavender);
+}
+
+
+/* Navigation buttons */
+.back-button {
+  background-color: var(--accent-lavender);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 10px var(--shadow-color);
+  transition: all 0.3s ease;
+  margin-top: 30px;
+}
+
+.back-button:hover {
+  background-color: #bfa1ce;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .final-page-content {
+    padding: 30px 20px;
+  }
+  .love-letter-title {
+    font-size: 2.5rem;
+  }
+  .love-letter-text {
+    font-size: 1.2rem;
+  }
+  .initials-heart-container {
+    font-size: 6rem;
+  }
+  .initials {
+    font-size: 1.8rem;
+  }
+}

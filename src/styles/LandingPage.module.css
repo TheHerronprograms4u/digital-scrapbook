@@ -1,0 +1,116 @@
+.landing-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  background-color: var(--bg-color); /* Base background from global styles */
+}
+
+.landing-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4"><path fill="%23FFC0CB" fill-opacity="0.1" d="M1 3h1v1H1V3zm2-2h1v1H3V1z"></path></svg>'); /* Lighter, more subtle heart pattern */
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: 4.5rem;
+  color: var(--primary-pink);
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px var(--shadow-color);
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 1.8rem;
+  color: var(--text-color);
+  margin-bottom: 3rem;
+  animation: fadeIn 2s ease-out forwards;
+  animation-delay: 0.5s;
+  opacity: 0; /* Start hidden for animation */
+}
+
+.open-button {
+  background-color: var(--secondary-blue);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 18px 40px;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 15px var(--shadow-color);
+  transition: all 0.3s ease;
+  animation: popIn 1s ease-out forwards;
+  animation-delay: 1s;
+  opacity: 0; /* Start hidden for animation */
+}
+
+.open-button:hover {
+  background-color: #8dbfe8; /* Slightly darker blue on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Heart Doodles Animation */
+.heart-doodle {
+  position: absolute;
+  color: var(--primary-pink);
+  opacity: 0;
+  animation: floatUp 6s ease-in-out infinite;
+  font-size: 2rem; /* Size of the heart SVG */
+  pointer-events: none; /* Allows clicks to pass through */
+}
+
+.heart-doodle:nth-child(1) { top: 70%; left: 10%; animation-delay: 0s; font-size: 1.5rem;}
+.heart-doodle:nth-child(2) { top: 50%; left: 80%; animation-delay: 1.5s; font-size: 2rem;}
+.heart-doodle:nth-child(3) { top: 80%; left: 40%; animation-delay: 3s; font-size: 1.8rem;}
+.heart-doodle:nth-child(4) { top: 60%; left: 25%; animation-delay: 4.5s; font-size: 2.2rem;}
+.heart-doodle:nth-child(5) { top: 40%; left: 60%; animation-delay: 6s; font-size: 1.7rem;}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .title {
+    font-size: 3rem;
+  }
+  .subtitle {
+    font-size: 1.2rem;
+  }
+  .open-button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+  }
+  .heart-doodle {
+    font-size: 1.2rem;
+  }
+}

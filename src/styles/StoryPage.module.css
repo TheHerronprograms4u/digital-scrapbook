@@ -1,0 +1,141 @@
+.story-page-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: var(--font-body);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden; /* For animations like page flip */
+}
+
+.page-content {
+  background-color: var(--cream);
+  border: 1px solid #e0e0e0; /* Subtle border for the paper effect */
+  border-radius: 5px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  max-width: 800px;
+  width: 100%;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden; /* For torn edge effect pseudo-elements */
+}
+
+.page-content::before,
+.page-content::after {
+  content: '';
+  position: absolute;
+  background: var(--cream);
+  z-index: 0;
+}
+
+/* Torn paper effect (example, can be more complex) */
+.page-content::before {
+  top: -10px; left: 0; right: 0; height: 20px;
+  /* Complex SVG or background image for torn edge */
+  background: radial-gradient(circle at 60% 0%, rgba(0,0,0,0) 10px, var(--cream) 10px) top left / 20px 20px repeat-x;
+  transform: rotateZ(0.5deg);
+}
+.page-content::after {
+  bottom: -10px; left: 0; right: 0; height: 20px;
+  background: radial-gradient(circle at 40% 100%, rgba(0,0,0,0) 10px, var(--cream) 10px) bottom left / 20px 20px repeat-x;
+  transform: rotateZ(-0.5deg);
+}
+
+
+.story-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  color: var(--primary-pink);
+  margin-bottom: 1.5rem;
+  text-shadow: 1px 1px 3px var(--shadow-color);
+  position: relative; /* For decorative elements around title */
+  z-index: 1;
+}
+
+.story-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.story-image-frame {
+  background-color: var(--white);
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px var(--shadow-color);
+  margin: 20px auto;
+  max-width: 80%;
+  transform: rotate(var(--frame-rotation));
+  position: relative;
+  z-index: 1;
+}
+
+.story-image {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  display: block;
+}
+
+/* Decorative elements (stickers, washi tape) */
+.sticker {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+}
+
+.washi-tape {
+  position: absolute;
+  width: 80px; /* Example size */
+  height: 20px;
+  background-color: var(--primary-pink); /* Placeholder color */
+  opacity: 0.7;
+  transform: rotate(var(--tape-rotation));
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+/* Navigation buttons for story pages */
+.story-nav-buttons {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.story-nav-button {
+  background-color: var(--secondary-blue);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 10px var(--shadow-color);
+  transition: all 0.3s ease;
+}
+
+.story-nav-button:hover {
+  background-color: #8dbfe8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .page-content {
+    padding: 20px;
+  }
+  .story-title {
+    font-size: 2.2rem;
+  }
+  .story-text {
+    font-size: 1rem;
+  }
+}

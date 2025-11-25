@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;700&display=swap');
+
+:root {
+  --bg-color: #fdf6f7;
+  --primary-pink: #f4acb7;
+  --secondary-blue: #a2d2ff;
+  --accent-lavender: #d4b2e3;
+  --cream: #fff9de;
+  --text-color: #5d5d5d;
+  --white: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+
+  --font-title: 'Pacifico', cursive;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  
+  /* Paper texture effect */
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4"><path fill="%239C92AC" fill-opacity="0.03" d="M1 3h1v1H1V3zm2-2h1v1H3V1z"></path></svg>');
+}
+
+* {
+  box-sizing: border-box;
+}
